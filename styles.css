@@ -1,0 +1,278 @@
+
+/* Estilos generales */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: white;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 2.4rem;
+}
+
+header p {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 35px auto;
+}
+
+section {
+  background: white;
+  margin-bottom: 35px;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+h2 {
+  margin-top: 0;
+  color: #2563eb;
+}
+
+h3 {
+  margin-top: 28px;
+  color: #374151;
+}
+
+.intro {
+  background: #eff6ff;
+  border-left: 5px solid #2563eb;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+pre {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: 14px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+  align-items: center;
+}
+
+.card-demo {
+  min-height: 170px;
+  border: 2px dashed #d1d5db;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  background: #fafafa;
+  text-align: center;
+}
+
+.box {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #60a5fa, #c084fc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+/* ===============================
+   1. TRANSFORM
+   =============================== */
+
+.translate {
+  transform: translate(20px, 20px);
+}
+
+.rotate {
+  transform: rotate(45deg);
+}
+
+.scale-x {
+  transform: scaleX(1.5);
+}
+
+.scale-y {
+  transform: scaleY(1.4);
+}
+
+.scale {
+  transform: scale(1.25, 1.25);
+}
+
+.skew-x {
+  transform: skewX(20deg);
+}
+
+.skew-y {
+  transform: skewY(20deg);
+}
+
+.skew {
+  transform: skew(18deg, 10deg);
+}
+
+.matrix {
+  transform: matrix(1, 0.4, 0.2, 1, 12, 8);
+}
+
+/* ===============================
+   2. TRANSITIONS
+   =============================== */
+
+.transition-demo {
+  width: 100px;
+  height: 80px;
+  border-radius: 16px;
+  background: cornflowerblue;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.transition-one {
+  transition: width 1.5s linear;
+}
+
+.transition-one:hover {
+  width: 170px;
+}
+
+.transition-two {
+  transition: height 1.5s ease-in, background-color 1.5s ease-in;
+}
+
+.transition-two:hover {
+  height: 140px;
+  background-color: #9333ea;
+}
+
+.transition-three {
+  transition: transform 0.8s ease-in-out, border-radius 0.8s ease-in-out;
+}
+
+.transition-three:hover {
+  transform: rotate(20deg) scale(1.2);
+  border-radius: 50%;
+}
+
+/* ===============================
+   3. ANIMATIONS
+   =============================== */
+
+@keyframes cambioColor {
+  0% {
+    background-color: #2563eb;
+  }
+
+  25% {
+    background-color: #7c3aed;
+  }
+
+  50% {
+    background-color: #ec4899;
+  }
+
+  100% {
+    background-color: #ef4444;
+  }
+}
+
+@keyframes moverCaja {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(70px) rotate(20deg);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes crecerYRotar {
+  from {
+    transform: scale(1) rotate(0deg);
+    background-color: #16a34a;
+  }
+
+  to {
+    transform: scale(1.25) rotate(360deg);
+    background-color: #9333ea;
+  }
+}
+
+.animation-demo {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+}
+
+.animation-one {
+  animation-name: cambioColor;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.animation-two {
+  animation: moverCaja 2.5s ease-in-out infinite;
+}
+
+.animation-three {
+  animation: crecerYRotar 3s ease-in-out infinite alternate;
+}
+
+.wide-card {
+  min-height: 170px;
+  align-items: flex-start;
+}
+
+footer {
+  text-align: center;
+  color: #6b7280;
+  padding: 25px;
+}

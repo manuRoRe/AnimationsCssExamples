@@ -1,0 +1,267 @@
+<!-- =========================
+ARCHIVO 1: index.html
+========================= -->
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transform, Transiciones y Animaciones CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Transform, Transiciones y Animaciones en CSS</h1>
+      <p>
+        Página de ejemplo con explicación, código y demostraciones visuales para
+        practicar efectos básicos de CSS.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Transform</h2>
+        <p class="intro">
+          La propiedad <code>transform</code> permite mover, rotar, escalar o
+          sesgar un elemento sin cambiar el flujo normal de la página.
+        </p>
+
+        <h3>¿Cómo escribirlo en código?</h3>
+        <pre><code>&lt;div class="box translate"&gt;1&lt;/div&gt;
+&lt;div class="box rotate"&gt;2&lt;/div&gt;
+&lt;div class="box scale-x"&gt;3&lt;/div&gt;
+&lt;div class="box scale-y"&gt;4&lt;/div&gt;
+&lt;div class="box scale"&gt;5&lt;/div&gt;
+&lt;div class="box skew-x"&gt;6&lt;/div&gt;
+&lt;div class="box skew-y"&gt;7&lt;/div&gt;
+&lt;div class="box skew"&gt;8&lt;/div&gt;
+&lt;div class="box matrix"&gt;9&lt;/div&gt;</code></pre>
+
+        <pre><code>.translate {
+  transform: translate(20px, 20px);
+}
+
+.rotate {
+  transform: rotate(45deg);
+}
+
+.scale-x {
+  transform: scaleX(1.5);
+}
+
+.scale-y {
+  transform: scaleY(1.4);
+}
+
+.scale {
+  transform: scale(1.25, 1.25);
+}
+
+.skew-x {
+  transform: skewX(20deg);
+}
+
+.skew-y {
+  transform: skewY(20deg);
+}
+
+.skew {
+  transform: skew(18deg, 10deg);
+}
+
+.matrix {
+  transform: matrix(1, 0.4, 0.2, 1, 12, 8);
+}</code></pre>
+
+        <h3>¿Cómo se vería representado?</h3>
+        <div class="grid">
+          <div class="card-demo">
+            <div class="box translate">1</div>
+            <span>translate()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box rotate">2</div>
+            <span>rotate()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box scale-x">3</div>
+            <span>scaleX()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box scale-y">4</div>
+            <span>scaleY()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box scale">5</div>
+            <span>scale()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box skew-x">6</div>
+            <span>skewX()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box skew-y">7</div>
+            <span>skewY()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box skew">8</div>
+            <span>skew()</span>
+          </div>
+          <div class="card-demo">
+            <div class="box matrix">9</div>
+            <span>matrix()</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Transiciones</h2>
+        <p class="intro">
+          Las transiciones permiten que un cambio de estilo se realice
+          suavemente durante un tiempo determinado. Normalmente se activan con
+          <code>:hover</code>.
+        </p>
+
+        <h3>¿Cómo escribirlo en código?</h3>
+        <pre><code>&lt;div class="transition-demo transition-one"&gt;Hover&lt;/div&gt;
+&lt;div class="transition-demo transition-two"&gt;Hover&lt;/div&gt;
+&lt;div class="transition-demo transition-three"&gt;Hover&lt;/div&gt;</code></pre>
+
+        <pre><code>.transition-one {
+  transition: width 1.5s linear;
+}
+
+.transition-one:hover {
+  width: 170px;
+}
+
+.transition-two {
+  transition: height 1.5s ease-in, background-color 1.5s ease-in;
+}
+
+.transition-two:hover {
+  height: 140px;
+  background-color: #9333ea;
+}
+
+.transition-three {
+  transition: transform 0.8s ease-in-out, border-radius 0.8s ease-in-out;
+}
+
+.transition-three:hover {
+  transform: rotate(20deg) scale(1.2);
+  border-radius: 50%;
+}</code></pre>
+
+        <h3>¿Cómo se vería representado?</h3>
+        <p>Pasa el ratón por encima de cada caja.</p>
+        <div class="grid">
+          <div class="card-demo">
+            <div class="transition-demo transition-one">Hover</div>
+            <span>Cambia el ancho</span>
+          </div>
+          <div class="card-demo">
+            <div class="transition-demo transition-two">Hover</div>
+            <span>Cambia la altura y el color</span>
+          </div>
+          <div class="card-demo">
+            <div class="transition-demo transition-three">Hover</div>
+            <span>Rota, escala y cambia el borde</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Animaciones</h2>
+        <p class="intro">
+          Las animaciones usan <code>@keyframes</code> para definir los pasos de
+          cambio de estilo. Pueden repetirse, alternarse y controlar su
+          velocidad.
+        </p>
+
+        <h3>¿Cómo escribirlo en código?</h3>
+        <pre><code>&lt;div class="animation-demo animation-one"&gt;A&lt;/div&gt;
+&lt;div class="animation-demo animation-two"&gt;B&lt;/div&gt;
+&lt;div class="animation-demo animation-three"&gt;C&lt;/div&gt;</code></pre>
+
+        <pre><code>@keyframes cambioColor {
+  0% {
+    background-color: #2563eb;
+  }
+
+  25% {
+    background-color: #7c3aed;
+  }
+
+  50% {
+    background-color: #ec4899;
+  }
+
+  100% {
+    background-color: #ef4444;
+  }
+}
+
+.animation-one {
+  animation-name: cambioColor;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}</code></pre>
+
+        <pre><code>@keyframes moverCaja {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(70px) rotate(20deg);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animation-two {
+  animation: moverCaja 2.5s ease-in-out infinite;
+}</code></pre>
+
+        <pre><code>@keyframes crecerYRotar {
+  from {
+    transform: scale(1) rotate(0deg);
+    background-color: #16a34a;
+  }
+
+  to {
+    transform: scale(1.25) rotate(360deg);
+    background-color: #9333ea;
+  }
+}
+
+.animation-three {
+  animation: crecerYRotar 3s ease-in-out infinite alternate;
+}</code></pre>
+
+        <h3>¿Cómo se vería representado?</h3>
+        <div class="grid">
+          <div class="card-demo">
+            <div class="animation-demo animation-one">A</div>
+            <span>Cambia de color</span>
+          </div>
+          <div class="card-demo wide-card">
+            <div class="animation-demo animation-two">B</div>
+            <span>Se mueve y rota</span>
+          </div>
+          <div class="card-demo">
+            <div class="animation-demo animation-three">C</div>
+            <span>Crece y rota</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Página de práctica creada con HTML y CSS.</footer>
+  </body>
+</html>
