@@ -5,12 +5,21 @@ ARCHIVO 1: index.html
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Configuración básica del documento -->
     <meta charset="UTF-8" />
+
+    <!-- Hace que la página se adapte correctamente a móviles y tablets -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Título que aparece en la pestaña del navegador -->
     <title>Transform, Transiciones y Animaciones CSS</title>
+
+    <!-- Enlace al archivo CSS externo -->
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
+    <!-- Cabecera principal de la página -->
     <header>
       <h1>Transform, Transiciones y Animaciones en CSS</h1>
       <p>
@@ -19,15 +28,23 @@ ARCHIVO 1: index.html
       </p>
     </header>
 
+    <!-- Contenido principal de la página -->
     <main>
+      <!-- =========================
+      SECCIÓN 1: TRANSFORM
+      ========================== -->
       <section>
         <h2>1. Transform</h2>
+
+        <!-- Explicación breve de la propiedad transform -->
         <p class="intro">
           La propiedad <code>transform</code> permite mover, rotar, escalar o
           sesgar un elemento sin cambiar el flujo normal de la página.
         </p>
 
         <h3>¿Cómo escribirlo en código?</h3>
+
+        <!-- Bloque que muestra el código HTML de ejemplo -->
         <pre><code>&lt;div class="box translate"&gt;1&lt;/div&gt;
 &lt;div class="box rotate"&gt;2&lt;/div&gt;
 &lt;div class="box scale-x"&gt;3&lt;/div&gt;
@@ -38,76 +55,123 @@ ARCHIVO 1: index.html
 &lt;div class="box skew"&gt;8&lt;/div&gt;
 &lt;div class="box matrix"&gt;9&lt;/div&gt;</code></pre>
 
-        <pre><code>.translate {
+        <!-- Bloque que muestra el código CSS de transformaciones -->
+        <pre><code>
+<span class="comments">/*CAJA NUMERO 1
+Transformación de traslación: mueve el elemento 20px a la derecha
+y 20px hacia abajo*/</span>
+
+.translate {
   transform: translate(20px, 20px);
 }
+
+<span class="comments">/*CAJA NUMERO 2
+Transformación de rotación: rota el elemento 45 grados en sentido horario*/</span>
 
 .rotate {
   transform: rotate(45deg);
 }
 
+<span class="comments">/*CAJA NUMERO 3
+Transformación de escala en el eje X: aumenta el ancho del elemento un 50%*/</span>
+
 .scale-x {
   transform: scaleX(1.5);
 }
+
+<span class="comments">/*CAJA NUMERO 4
+Transformación de escala en el eje Y: aumenta la altura del elemento un 40%*/</span>
 
 .scale-y {
   transform: scaleY(1.4);
 }
 
+<span class="comments">/*CAJA NUMERO 5
+Transformación de escala uniforme: aumenta el tamaño del elemento un 25%
+Una de las mas usadas y recomendadas*/</span>
+
 .scale {
   transform: scale(1.25, 1.25);
 }
+
+<span class="comments">/*CAJA NUMERO 6
+Transformación de sesgado en el eje X: inclina el elemento 20 grados 
+hacia la derecha*/</span>
 
 .skew-x {
   transform: skewX(20deg);
 }
 
+<span class="comments">/*CAJA NUMERO 7
+Transformación de sesgado en el eje Y: inclina el elemento 20 grados
+hacia abajo*/</span>
+
 .skew-y {
   transform: skewY(20deg);
 }
 
+<span class="comments">/*CAJA NUMERO 8
+Transformación de sesgado en ambos ejes: inclina el elemento 18 grados
+hacia la derecha y 10 grados hacia abajo*/</span>
+
 .skew {
   transform: skew(18deg, 10deg);
 }
+
+<span class="comments">/*CAJA NUMERO 9
+Transformación con matriz: combina traslación, rotación, escala y sesgado
+en una sola función. En este ejemplo, se aplica una transformación compleja
+que incluye traslación, rotación y sesgado.*/</span>
 
 .matrix {
   transform: matrix(1, 0.4, 0.2, 1, 12, 8);
 }</code></pre>
 
         <h3>¿Cómo se vería representado?</h3>
+
+        <!-- Contenedor en forma de cuadrícula para mostrar los ejemplos -->
         <div class="grid">
+          <!-- Cada card-demo contiene una caja con una transformación diferente -->
           <div class="card-demo">
             <div class="box translate">1</div>
             <span>translate()</span>
           </div>
+
           <div class="card-demo">
             <div class="box rotate">2</div>
             <span>rotate()</span>
           </div>
+
           <div class="card-demo">
             <div class="box scale-x">3</div>
             <span>scaleX()</span>
           </div>
+
           <div class="card-demo">
             <div class="box scale-y">4</div>
             <span>scaleY()</span>
           </div>
+
           <div class="card-demo">
             <div class="box scale">5</div>
             <span>scale()</span>
           </div>
+
           <div class="card-demo">
             <div class="box skew-x">6</div>
             <span>skewX()</span>
           </div>
+
           <div class="card-demo">
             <div class="box skew-y">7</div>
             <span>skewY()</span>
           </div>
+
           <div class="card-demo">
             <div class="box skew">8</div>
             <span>skew()</span>
           </div>
+
           <div class="card-demo">
             <div class="box matrix">9</div>
             <span>matrix()</span>
@@ -115,8 +179,13 @@ ARCHIVO 1: index.html
         </div>
       </section>
 
+      <!-- =========================
+      SECCIÓN 2: TRANSICIONES
+      ========================== -->
       <section>
         <h2>2. Transiciones</h2>
+
+        <!-- Explicación breve de las transiciones -->
         <p class="intro">
           Las transiciones permiten que un cambio de estilo se realice
           suavemente durante un tiempo determinado. Normalmente se activan con
@@ -124,30 +193,41 @@ ARCHIVO 1: index.html
         </p>
 
         <h3>¿Cómo escribirlo en código?</h3>
+
+        <!-- Código HTML de los ejemplos de transición -->
         <pre><code>&lt;div class="transition-demo transition-one"&gt;Hover&lt;/div&gt;
 &lt;div class="transition-demo transition-two"&gt;Hover&lt;/div&gt;
 &lt;div class="transition-demo transition-three"&gt;Hover&lt;/div&gt;</code></pre>
 
-        <pre><code>.transition-one {
+        <!-- Código CSS de las transiciones -->
+        <pre><code>
+<span class="comments">/*Transición 1: cambia el ancho de la caja al pasar el ratón*/</span>          
+.transition-one {
   transition: width 1.5s linear;
 }
 
+<span class="comments">/*Al pasar el ratón, la caja se expande suavemente de 100px a 170px de ancho*/</span>
 .transition-one:hover {
   width: 170px;
 }
 
+<span class="comments">/*Transición 2: cambia la altura y el color de fondo de la caja al pasar el ratón*/</span>
 .transition-two {
   transition: height 1.5s ease-in, background-color 1.5s ease-in;
 }
 
+<span class="comments">/*Al pasar el ratón, la caja se expande suavemente de 100px a 140px de altura
+y cambia su color de fondo a un tono morado*/</span>
 .transition-two:hover {
   height: 140px;
   background-color: #9333ea;
 }
 
+<span class="comments">/*Transición 3: cambia la transformación y el borde de la caja al pasar el ratón*/</span>
 .transition-three {
   transition: transform 0.8s ease-in-out, border-radius 0.8s ease-in-out;
 }
+
 
 .transition-three:hover {
   transform: rotate(20deg) scale(1.2);
@@ -156,15 +236,22 @@ ARCHIVO 1: index.html
 
         <h3>¿Cómo se vería representado?</h3>
         <p>Pasa el ratón por encima de cada caja.</p>
+
+        <!-- Ejemplos visuales de transiciones -->
         <div class="grid">
+          <!-- Al pasar el ratón, esta caja cambia su ancho -->
           <div class="card-demo">
             <div class="transition-demo transition-one">Hover</div>
             <span>Cambia el ancho</span>
           </div>
+
+          <!-- Al pasar el ratón, esta caja cambia su altura y color -->
           <div class="card-demo">
             <div class="transition-demo transition-two">Hover</div>
             <span>Cambia la altura y el color</span>
           </div>
+
+          <!-- Al pasar el ratón, esta caja rota, aumenta de tamaño y se redondea -->
           <div class="card-demo">
             <div class="transition-demo transition-three">Hover</div>
             <span>Rota, escala y cambia el borde</span>
@@ -172,8 +259,13 @@ ARCHIVO 1: index.html
         </div>
       </section>
 
+      <!-- =========================
+      SECCIÓN 3: ANIMACIONES
+      ========================== -->
       <section>
         <h2>3. Animaciones</h2>
+
+        <!-- Explicación breve de las animaciones -->
         <p class="intro">
           Las animaciones usan <code>@keyframes</code> para definir los pasos de
           cambio de estilo. Pueden repetirse, alternarse y controlar su
@@ -181,10 +273,13 @@ ARCHIVO 1: index.html
         </p>
 
         <h3>¿Cómo escribirlo en código?</h3>
+
+        <!-- Código HTML de los ejemplos de animación -->
         <pre><code>&lt;div class="animation-demo animation-one"&gt;A&lt;/div&gt;
 &lt;div class="animation-demo animation-two"&gt;B&lt;/div&gt;
 &lt;div class="animation-demo animation-three"&gt;C&lt;/div&gt;</code></pre>
 
+        <!-- Primera animación: cambio de color -->
         <pre><code>@keyframes cambioColor {
   0% {
     background-color: #2563eb;
@@ -210,6 +305,7 @@ ARCHIVO 1: index.html
   animation-direction: alternate;
 }</code></pre>
 
+        <!-- Segunda animación: movimiento horizontal y rotación -->
         <pre><code>@keyframes moverCaja {
   0% {
     transform: translateX(0);
@@ -228,6 +324,7 @@ ARCHIVO 1: index.html
   animation: moverCaja 2.5s ease-in-out infinite;
 }</code></pre>
 
+        <!-- Tercera animación: crecimiento, rotación y cambio de color -->
         <pre><code>@keyframes crecerYRotar {
   from {
     transform: scale(1) rotate(0deg);
@@ -245,15 +342,22 @@ ARCHIVO 1: index.html
 }</code></pre>
 
         <h3>¿Cómo se vería representado?</h3>
+
+        <!-- Ejemplos visuales de animaciones -->
         <div class="grid">
+          <!-- Caja animada que cambia de color continuamente -->
           <div class="card-demo">
             <div class="animation-demo animation-one">A</div>
             <span>Cambia de color</span>
           </div>
+
+          <!-- Caja animada que se mueve de izquierda a derecha y rota -->
           <div class="card-demo wide-card">
             <div class="animation-demo animation-two">B</div>
             <span>Se mueve y rota</span>
           </div>
+
+          <!-- Caja animada que crece, rota y cambia de color -->
           <div class="card-demo">
             <div class="animation-demo animation-three">C</div>
             <span>Crece y rota</span>
@@ -262,6 +366,7 @@ ARCHIVO 1: index.html
       </section>
     </main>
 
+    <!-- Pie de página -->
     <footer>Página de práctica creada con HTML y CSS.</footer>
   </body>
 </html>
